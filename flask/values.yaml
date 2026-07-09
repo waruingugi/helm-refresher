@@ -1,0 +1,28 @@
+replicaCount: 2
+image:
+  repository: flask-app
+  tag: ""
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+
+containerPort: 5000
+
+config:
+  welcomeMessage: "Hello from the Helm-managed Flask chart"
+  redisHost: redis
+  postgres:
+    host: postgres
+    db: appdb
+    user: appuser
+    passwordSecret: app-secret
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 128Mi
