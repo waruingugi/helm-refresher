@@ -1,0 +1,14 @@
+config:
+  environment: dev
+  welcomeMessage: "dev build"
+  logLevel: debug
+
+replicaCount: 1
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    cpu: 100m
+    memory: 64Mi

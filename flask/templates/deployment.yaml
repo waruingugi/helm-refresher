@@ -43,6 +43,10 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.config.postgres.passwordSecret }}
                   key: POSTGRES_PASSWORD
+            - name: APP_ENV
+              value: {{ required "config.environment is required — set it per environment (dev/staging/prod)" .Values.config.environment | quote }}
+            - name: LOG_LEVEL
+              value: {{ .Values.config.logLevel | default "info" | quote }}
 
           readinessProbe:
             httpGet:
