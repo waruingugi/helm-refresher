@@ -1,4 +1,5 @@
 replicaCount: 2
+
 image:
   repository: flask-app
   tag: ""
@@ -18,6 +19,12 @@ config:
     db: appdb
     user: appuser
     passwordSecret: app-secret
+
+debug: false
+
+podAnnotations: {}
+
+extraEnv: {}
 
 resources:
   requests:
