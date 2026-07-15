@@ -16,17 +16,12 @@ containerPort: 5000
 
 config:
   welcomeMessage: "Hello from the Helm-managed Flask chart"
-  redisHost: redis
-  postgres:
-    host: postgres
-    db: appdb
-    user: appuser
-    passwordSecret: app-secret
+  # host / passwordSecret / redisHost default to the in-cluster subcharts.
+  # Set them to point Flask at an external service instead
+  postgres: {}
 
 debug: false
-
 podAnnotations: {}
-
 extraEnv: {}
 
 resources:
@@ -36,3 +31,19 @@ resources:
   limits:
     cpu: 250m
     memory: 128Mi
+
+# shared with the parent AND every subchart
+global:
+  postgres:
+    database: appdb
+    username: appuser
+
+# passed into the postgres subchart (key name == subchart name)
+postgres:
+  enabled: true
+  auth:
+    password: supersecret
+
+# passed into the redis subchart
+redis:
+  enabled: true

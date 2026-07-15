@@ -1,0 +1,9 @@
+dependencies:
+- name: postgres
+  repository: file://../subcharts/postgres
+  version: 0.1.0
+- name: redis
+  repository: file://../subcharts/redis
+  version: 0.1.0
+digest: sha256:ad9b1dd3dce6bb013ab767f0232aff94a679d3402d42d413fd855d872c152883
+generated: "2026-07-15T04:58:52.602933+03:00"
