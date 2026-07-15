@@ -1,0 +1,21 @@
+Thanks for installing {{ .Chart.Name }} ({{ .Chart.Name }}-{{ .Chart.Version }}, app version {{ .Chart.AppVersion }}).
+
+Release:    {{ .Release.Name }}
+Namespace:  {{ .Release.Namespace }}
+Environment: {{ .Values.config.environment }}
+
+Reach the app by port-forwarding its Service:
+
+  kubectl port-forward --namespace {{ .Release.Namespace }} svc/{{ include "flask.fullname" . }} 8080:{{ .Values.service.port }}
+
+Then open http://localhost:8080/
+
+{{ if .Values.postgres.enabled -}}
+Database: in-cluster Postgres created by this release.
+{{- else -}}
+Database: external, at {{ .Values.config.postgres.host }}.
+{{- end }}
+
+Run a smoke test any time with:
+
+  helm test {{ .Release.Name }}

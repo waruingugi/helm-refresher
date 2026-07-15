@@ -47,3 +47,6 @@ postgres:
 # passed into the redis subchart
 redis:
   enabled: true
+
+migration:
+  statement: "CREATE TABLE IF NOT EXISTS visits (id SERIAL PRIMARY KEY);"

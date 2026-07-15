@@ -1,0 +1,39 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "flask.fullname" . }}-migrate
+  labels:
+    {{- include "flask.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": post-install,pre-upgrade
+    "helm.sh/hook-weight": "-5"
+    "helm.sh/hook-delete-policy": before-hook-creation, hook-succeeded
+spec:
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        {{- include "flask.selectorLabels" . | nindent 8 }}
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: "postgres:16-alpine"
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.config.postgres.passwordSecret | default (printf "%s-postgres" .Release.Name) }}
+                  key: password
+          command: ["sh", "-c"]
+          args:
+            - |
+              HOST={{ .Values.config.postgres.host | default (printf "%s-postgres" .Release.Name) }}
+              DB={{ .Values.global.postgres.database }}
+              USER={{ .Values.global.postgres.username }}
+              echo "Waiting for Postgres at $HOST ..."
+              until psql -h "$HOST" -U "$USER" -d "$DB" -c '\q' 2>/dev/null; do sleep 2; done
+              echo "Running migration ..."
+              psql -h "$HOST" -U "$USER" -d "$DB" -v ON_ERROR_STOP=1 -c "{{ .Values.migration.statement }}"
+              echo "Migration complete."
+
