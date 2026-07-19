@@ -6,7 +6,7 @@ config:
 replicaCount: 3
 
 image:
-  tag: "1.0"
+  tag: "2.0"
 
 resources:
   requests:
@@ -15,3 +15,15 @@ resources:
   limits:
     cpu: 500m
     memory: 256Mi
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 2
+
+postgres:
+  enabled: true
+  auth:
+    password: "prod-secret-change-me"
+
+redis:
+  enabled: true
