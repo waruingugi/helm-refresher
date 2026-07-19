@@ -1,0 +1,11 @@
+releases:
+  - name: dev
+    namespace: demo
+    chart: ./flask
+    values:
+      - values-dev.yaml
+  - name: prod
+    namespace: demo
+    chart: ./flask
+    values:
+      - values-prod.yaml

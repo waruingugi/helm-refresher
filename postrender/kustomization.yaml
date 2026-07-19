@@ -1,0 +1,13 @@
+resources:
+  - all.yaml
+patches:
+  - target:
+      kind: Deployment
+      name: dev-flask
+    patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: dev-flask
+        annotations:
+            cost-center: platform
